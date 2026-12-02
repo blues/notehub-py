@@ -26,7 +26,7 @@
     "Open a client with `with notehub_py.ApiClient(configuration) as api_client:` and pass it to an API class such as notehub_py.DeviceApi(api_client), notehub_py.ProjectApi(api_client), or notehub_py.EventApi(api_client).",
     "notehub-py methods are synchronous and snake_case. Pass required path parameters positionally and optional ones as keyword arguments, e.g. get_devices(project_or_product_uid, page_size=50, page_num=1). HTTP errors raise notehub_py.ApiException.",
     "Devices, Notes, Notefiles, and device environment variables are in DeviceApi; fleets, products, firmware, DFU, and project environment variables are in ProjectApi; events are in EventApi; routes are in RouteApi.",
-    "Paged methods such as get_devices take page_size and page_num and return has_more. To read many events, call EventApi.get_events_by_cursor and pass each response's next_cursor as the cursor argument of the next call.",
+    "Paged methods such as get_devices take page_size and page_num and return has_more. To page EventApi.get_events, raise page_num until has_more is false, or start with cursor=\"0\" and pass each response's next_cursor back as cursor until has_more is false. A cursor cannot be combined with page_num, sort_by, or sort_order.",
     "Copy Api class, method, parameter, and model names exactly from this SDK's src/docs files or the Notehub API reference (https://dev.blues.io/api-reference/notehub-api/); do not invent methods, parameters, or response fields."
   ]
 }

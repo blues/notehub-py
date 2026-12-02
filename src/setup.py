@@ -47,7 +47,7 @@ setup(
     include_package_data=True,
     long_description_content_type="text/markdown",
     long_description=long_description,  # noqa: E501
-    package_data={"notehub_py": ["py.typed"]},
+    package_data={"notehub_py": ["py.typed", "AGENTS.md"]},
     classifiers=[
         "Programming Language :: Python",
         "Programming Language :: Python :: 3.10",
