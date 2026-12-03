@@ -12,7 +12,7 @@ For more information, please visit [https://dev.blues.io/support/](https://dev.b
 
 ## Requirements.
 
-Python 3.7+
+Python 3.10+
 
 ## Installation & Usage
 ### pip install
@@ -78,6 +78,38 @@ with notehub_py.ApiClient(configuration) as api_client:
         print("Exception when calling SkillsApi->delete_skill: %s\n" % e)
 
 ```
+
+## Using with AI coding agents
+
+[AGENTS.md](https://github.com/blues/notehub-py/blob/main/AGENTS.md) tells AI
+coding agents how to use this SDK: setup, authentication, the common calls, and
+mistakes to avoid. Agents don't read a dependency's instruction files on their
+own, so add this line to your project's `AGENTS.md`:
+
+    Before writing code that uses the Notehub API, follow @.venv/lib/python3.12/site-packages/notehub_py/AGENTS.md
+
+`.venv/lib/python3.12/site-packages/notehub_py/AGENTS.md` is the path in a
+virtual environment named `.venv` that uses Python 3.12, relative to your
+project's root. The path contains your Python version and the environment's
+location, so change it to match yours. This command prints the current path:
+
+    python3 -c "import notehub_py, os; print(os.path.join(os.path.dirname(notehub_py.__file__), 'AGENTS.md'))"
+
+If the environment is outside your project, Claude Code asks once for
+approval to read the file.
+
+Put a backslash before each space in the path: an unescaped space ends the
+path, and Claude Code skips a path it can't find without saying so.
+
+Claude Code loads the file when the session starts. Codex, Cursor and GitHub
+Copilot see the line as an instruction to read the file. If your project also
+has a `CLAUDE.md`, Claude Code reads it instead of `AGENTS.md`, so make sure it
+contains the line `@AGENTS.md`.
+
+To work with a project's devices and events from your agent, connect the
+[Notehub MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/notehub-mcp/).
+For Blues docs, also connect the
+[Blues Expert MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/blues-expert-mcp/).
 
 ## Documentation for API Endpoints
 

@@ -43,9 +43,19 @@ def generate_package():
             "openapi_filtered.yaml",
             "-c",
             "config.json"
-        ])
+        ], check=True)
     except Exception as e:
         print("Exception when generating package: %s\n" % e)
+        raise
+    copy_agents_md()
+
+
+def copy_agents_md():
+    """
+    Copy the root AGENTS.md into the generated package so that the wheel
+    installs it at notehub_py/AGENTS.md.
+    """
+    shutil.copyfile("AGENTS.md", os.path.join("src", "notehub_py", "AGENTS.md"))
 
 
 def build_distro_package():

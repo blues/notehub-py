@@ -132,3 +132,6 @@ dist
 
 # MacOS files
 .DS_Store
+
+# Copied from the root AGENTS.md by scripts.py and the publish workflow
+/src/notehub_py/AGENTS.md
