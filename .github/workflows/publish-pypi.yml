@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Copy AGENTS.md into the package
+        run: cp ../AGENTS.md notehub_py/AGENTS.md
+
       - name: Build package
         run: |
           python3 -m pip install --upgrade build

@@ -194,7 +194,7 @@ Files and folders to be aware of in the root of the project.
 
 - The [`config.json`](config.json) file is a configuration file of additional properties used by the OpenAPI Generator and its Python library template to define certain variables like package name, version, etc.
 
-- The [`AGENTS.md`](AGENTS.md) file tells AI coding agents how to use the published package. It is hand-written. `generate_package` copies it to `src/notehub_py/AGENTS.md`, and `package_data` in [`lib_template/setup.mustache`](lib_template/setup.mustache) includes it, so it is installed at `notehub_py/AGENTS.md` in your `site-packages`. Edit only the root copy.
+- The [`AGENTS.md`](AGENTS.md) file tells AI coding agents how to use the published package. It is hand-written. `generate_package` and the publish workflow copy it to `src/notehub_py/AGENTS.md`, which git ignores, and `package_data` in [`lib_template/setup.mustache`](lib_template/setup.mustache) includes it, so it is installed at `notehub_py/AGENTS.md` in your `site-packages`. Edit only the root copy.
 
 - The [`scripts.py`](scripts.py) file is a set of reusable commands to automate the steps of updating this repo and packaging it up for publishing a new version to PyPI.
 
